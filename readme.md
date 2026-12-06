@@ -54,6 +54,25 @@ Truncate the filename to the given length.
 
 Systems generally allow up to 255 characters, but we default to 100 for usability reasons.
 
+##### keepExtension
+
+Type: `boolean`\
+Default: `false`
+
+Keep the file extension when the filename is truncated by `maxLength`.
+
+The name is shortened instead, so the result still fits within `maxLength`. If the extension alone is as long as `maxLength` or longer, the filename is truncated as usual.
+
+Only the last extension is kept: for `archive.tar.gz`, only `.gz` survives the truncation.
+
+```js
+filenamify('a-very-long-filename.csv', {maxLength: 10});
+//=> 'a-very-lon'
+
+filenamify('a-very-long-filename.csv', {maxLength: 10, keepExtension: true});
+//=> 'a-very.csv'
+```
+
 ## Browser-only import
 
 You can also import `filenamify/browser`, which only imports `filenamify` and not `filenamify.path`, which relies on `path` being available or polyfilled. Importing `filenamify` this way is therefore useful when it is shipped using `webpack` or similar tools, and if `filenamify.path` is not needed.
