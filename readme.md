@@ -63,6 +63,8 @@ Keep the file extension when the filename is truncated by `maxLength`.
 
 The name is shortened instead, so the result still fits within `maxLength`. If the extension alone is as long as `maxLength` or longer, the filename is truncated as usual.
 
+Only the last extension is kept: for `archive.tar.gz`, only `.gz` survives the truncation.
+
 ```js
 filenamify('a-very-long-filename.csv', {maxLength: 10});
 //=> 'a-very-lon'

@@ -55,4 +55,7 @@ test('keepExtension option', t => {
 	// Extension does not leave room for the name
 	t.is(filenamify('ab.cdefghij', {keepExtension: true, maxLength: 5}), 'ab.cd');
 	t.is(filenamify('abcdef.ghij', {keepExtension: true, maxLength: 5}), 'abcde');
+
+	// A leading dot is not an extension
+	t.is(filenamify('/.abcdefghij', {keepExtension: true, maxLength: 5}), '.abcd');
 });

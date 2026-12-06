@@ -10,6 +10,23 @@ const reControlChars = /[\u0000-\u001f\u0080-\u009f]/g; // eslint-disable-line n
 const reRelativePath = /^\.+/;
 const reTrailingPeriods = /\.+$/;
 
+const truncate = (string, maxLength, keepExtension) => {
+	if (string.length <= maxLength) {
+		return string;
+	}
+
+	// A dot at index 0 is not an extension separator: a name like `.gitignore` is all name
+	const extensionIndex = keepExtension ? string.lastIndexOf('.') : -1;
+	const extension = extensionIndex > 0 ? string.slice(extensionIndex) : '';
+
+	// Fall back to plain truncation if the extension would not leave room for any of the name
+	if (extension.length === 0 || extension.length >= maxLength) {
+		return string.slice(0, maxLength);
+	}
+
+	return string.slice(0, maxLength - extension.length) + extension;
+};
+
 const filenamify = (string, options = {}) => {
 	if (typeof string !== 'string') {
 		throw new TypeError('Expected a string');
@@ -32,18 +49,7 @@ const filenamify = (string, options = {}) => {
 	}
 
 	string = filenameReservedRegex.windowsNames().test(string) ? string + replacement : string;
-
-	const maxLength = typeof options.maxLength === 'number' ? options.maxLength : MAX_FILENAME_LENGTH;
-
-	if (string.length > maxLength) {
-		const extensionIndex = options.keepExtension ? string.lastIndexOf('.') : -1;
-		const extension = extensionIndex > 0 ? string.slice(extensionIndex) : '';
-
-		// Fall back to plain truncation if the extension would not leave room for any of the name
-		string = extension.length > 0 && extension.length < maxLength ?
-			string.slice(0, maxLength - extension.length) + extension :
-			string.slice(0, maxLength);
-	}
+	string = truncate(string, typeof options.maxLength === 'number' ? options.maxLength : MAX_FILENAME_LENGTH, options.keepExtension);
 
 	return string;
 };
