@@ -34,3 +34,25 @@ test('filenamify length', t => {
 	t.is(filenamify(path.basename(filename)), 'very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_');
 	t.is(filenamify(path.basename(filename), {maxLength: 180}), 'very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_very_long_filename.txt');
 });
+
+test('keepExtension option', t => {
+	const filename = 'This? This is very long filename that will lose its extension when passed into filenamify, which could cause issues.csv';
+	t.is(filenamify(filename), 'This! This is very long filename that will lose its extension when passed into filenamify, which cou');
+	t.is(filenamify(filename, {keepExtension: true}), 'This! This is very long filename that will lose its extension when passed into filenamify, which.csv');
+	t.is(filenamify(filename, {keepExtension: true}).length, 100);
+	t.is(filenamify(filename, {keepExtension: true, maxLength: 10}), 'This! .csv');
+	t.is(filenamify(filename, {keepExtension: true, maxLength: 180}), 'This! This is very long filename that will lose its extension when passed into filenamify, which could cause issues.csv');
+
+	// Short enough already
+	t.is(filenamify('foo.csv', {keepExtension: true}), 'foo.csv');
+
+	// No extension
+	t.is(filenamify('abcdefghij', {keepExtension: true, maxLength: 5}), 'abcde');
+
+	// Only the last extension is kept
+	t.is(filenamify('abcdefghij.tar.gz', {keepExtension: true, maxLength: 8}), 'abcde.gz');
+
+	// Extension does not leave room for the name
+	t.is(filenamify('ab.cdefghij', {keepExtension: true, maxLength: 5}), 'ab.cd');
+	t.is(filenamify('abcdef.ghij', {keepExtension: true, maxLength: 5}), 'abcde');
+});

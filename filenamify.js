@@ -32,7 +32,18 @@ const filenamify = (string, options = {}) => {
 	}
 
 	string = filenameReservedRegex.windowsNames().test(string) ? string + replacement : string;
-	string = string.slice(0, typeof options.maxLength === 'number' ? options.maxLength : MAX_FILENAME_LENGTH);
+
+	const maxLength = typeof options.maxLength === 'number' ? options.maxLength : MAX_FILENAME_LENGTH;
+
+	if (string.length > maxLength) {
+		const extensionIndex = options.keepExtension ? string.lastIndexOf('.') : -1;
+		const extension = extensionIndex > 0 ? string.slice(extensionIndex) : '';
+
+		// Fall back to plain truncation if the extension would not leave room for any of the name
+		string = extension.length > 0 && extension.length < maxLength ?
+			string.slice(0, maxLength - extension.length) + extension :
+			string.slice(0, maxLength);
+	}
 
 	return string;
 };
