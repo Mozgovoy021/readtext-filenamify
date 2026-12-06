@@ -17,6 +17,23 @@ declare namespace filenamify {
 		@default 100
 		*/
 		readonly maxLength?: number;
+
+		/**
+		Keep the file extension when the filename is truncated by `maxLength`.
+
+		Only the part before the extension is shortened, so the result still fits in `maxLength`. If the filename has no extension, or the extension alone would not leave room for at least one character of the name, the filename is truncated as usual.
+
+		@default false
+
+		@example
+		```
+		import filenamify = require('filenamify');
+
+		filenamify('very_long_filename.txt', {maxLength: 10, keepExtension: true});
+		//=> 'very_l.txt'
+		```
+		*/
+		readonly keepExtension?: boolean;
 	}
 }
 

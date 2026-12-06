@@ -54,6 +54,23 @@ Truncate the filename to the given length.
 
 Systems generally allow up to 255 characters, but we default to 100 for usability reasons.
 
+##### keepExtension
+
+Type: `boolean`\
+Default: `false`
+
+Keep the file extension when the filename is truncated by `maxLength`.
+
+Only the part before the extension is shortened, so the result still fits in `maxLength`. If the filename has no extension, or the extension alone would not leave room for at least one character of the name, the filename is truncated as usual.
+
+```js
+filenamify('very_long_filename.txt', {maxLength: 10});
+//=> 'very_long_'
+
+filenamify('very_long_filename.txt', {maxLength: 10, keepExtension: true});
+//=> 'very_l.txt'
+```
+
 ## Browser-only import
 
 You can also import `filenamify/browser`, which only imports `filenamify` and not `filenamify.path`, which relies on `path` being available or polyfilled. Importing `filenamify` this way is therefore useful when it is shipped using `webpack` or similar tools, and if `filenamify.path` is not needed.
